@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Andrea Garibay</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Manrope:wght@400;500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600&text=G&display=swap" rel="stylesheet">
+<style>
+/* VOICE occasion: elegante, editorial, con aire
+   IDEA la comp card de una agencia: nombre, polaroids, medidas, luego el book
+   PICTURE tres polaroids grandes con marco blanco bajo el nombre gigante
+   COLOUR blanco puro, tinta negra, rojo cereza #c8102e como único acento; noche #0f0d0d
+   TYPE Marcellus (nombre y títulos) + Manrope (texto)
+   LAYOUT laptop: nombre, tres polaroids en fila, franja negra de medidas; teléfono: todo apilado */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f0d0d);--ink:light-dark(#121010,#f4efec);--soft:light-dark(#6b6461,#a89f9b);--line:light-dark(#e6e0dd,#2a2523);--panel:light-dark(#f3efed,#1a1716);--acc:light-dark(#c8102e,#ff4d5e)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Manrope,system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+img{max-width:100%}
+.wrap{max-width:1240px;margin:0 auto}
+.band{padding-block:clamp(36px,5vw,80px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+nav{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 24px;padding:12px max(5vw,16px)}
+.mono{font-family:"Marcellus",Georgia,serif;font-weight:400;font-size:20px;text-decoration:none}
+.mono span{color:var(--acc)}
+.mono .g{color:inherit}
+nav ul{display:flex;flex-wrap:wrap;gap:4px 22px;list-style:none;margin:0;padding:0}
+nav ul a{text-decoration:none;font-size:15px;padding:10px 0;display:inline-block;border-bottom:2px solid transparent}
+nav ul a:hover,nav ul a:focus-visible{border-color:var(--acc);outline:none}
+h1,h2{font-family:"Marcellus",Georgia,serif;font-weight:400;line-height:1.05;letter-spacing:-.02em;margin:0;text-wrap:balance}
+h1{font-size:clamp(54px,12vw,164px);font-weight:400;letter-spacing:-.01em;line-height:.95}
+h1 i{font-style:normal}
+.g{font-family:"Cormorant Garamond",Georgia,serif;font-weight:600;font-size:1.05em;letter-spacing:0}
+h2{font-size:clamp(34px,5vw,52px)}
+.hero{padding-top:clamp(24px,3vw,44px)}
+.polas{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(14px,2.4vw,36px);margin-top:clamp(28px,4vw,52px);padding-inline:clamp(0px,1vw,12px)}
+.pola{margin:0;background:#fff;padding:clamp(10px,1.2vw,16px) clamp(10px,1.2vw,16px) clamp(36px,4.5vw,60px);box-shadow:0 1px 2px rgba(0,0,0,.12),0 10px 24px -12px rgba(0,0,0,.28);}
+.pola .ph{aspect-ratio:1/1.1}
+.pola img{object-position:50% 30%}
+.ph{position:relative;overflow:hidden;background:var(--panel);aspect-ratio:3/4}
+.ph svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+.ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.cap{position:absolute;left:12px;bottom:10px;font-size:13px;color:#fff;text-shadow:0 1px 6px rgba(0,0,0,.45)}
+.measures{background:var(--ink);color:var(--bg)}
+.measures .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:clamp(24px,5vw,72px);align-items:start}
+.mt{width:100%;border-collapse:collapse;font-size:16px}
+.mt th,.mt td{text-align:left;padding:13px 0;border-bottom:1px solid color-mix(in srgb,var(--bg) 22%,var(--ink))}
+.mt th{font-weight:500;color:color-mix(in srgb,var(--bg) 70%,var(--ink))}
+.mt td{text-align:right;font-family:"Marcellus",Georgia,serif;font-size:21px;font-weight:400;white-space:nowrap}
+.sec-head{margin-bottom:clamp(20px,3vw,36px)}
+.row{margin-top:clamp(28px,4vw,48px)}
+.row-head{display:flex;justify-content:space-between;align-items:end;gap:16px;margin-bottom:14px;border-bottom:1px solid var(--line);padding-bottom:10px}
+.row-head h3{font-family:"Marcellus",Georgia,serif;font-weight:400;font-style:normal;font-size:clamp(24px,2.8vw,32px);line-height:1.05;margin:0}
+.row-head span{font-size:14px;color:var(--soft);margin-left:10px;font-style:normal;font-family:Manrope,sans-serif}
+.arrows{display:flex;gap:8px;flex:none}
+.arrows button{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:transparent;color:var(--ink);font-size:20px;cursor:pointer}
+.arrows button:hover{border-color:var(--ink)}
+.track{display:flex;gap:clamp(8px,1.2vw,16px);overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;padding-bottom:12px;scrollbar-width:thin;outline:none}
+.track:focus-visible{outline:2px solid var(--acc);outline-offset:4px}
+.track button{all:unset;cursor:zoom-in;display:block;flex:none;height:clamp(300px,38vw,460px);scroll-snap-align:start}
+.track .ph{height:100%;aspect-ratio:var(--ar,2/3)}
+.track img,.track video{object-fit:cover}
+.track .ph{transition:transform .5s ease}
+.track button:hover .ph{transform:scale(.985)}
+.track button:focus-visible,.arrows button:focus-visible,.btn:focus-visible,.lb button:focus-visible{outline:2px solid var(--acc);outline-offset:3px}
+.note{font-size:13px;color:var(--soft);margin:14px 0 0}
+.contact .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:clamp(24px,5vw,72px);align-items:start}
+.rows{list-style:none;margin:0;padding:0}
+.rows li{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px 16px;border-top:1px solid var(--line);padding:14px 0}
+.rows li:last-child{border-bottom:1px solid var(--line)}
+.rows small{display:block;color:var(--soft);font-size:13px}
+.rows strong{font-weight:500;font-size:18px;overflow-wrap:anywhere}
+.rows a{text-decoration:none}
+.rows a:hover{text-decoration:underline;text-decoration-color:var(--acc)}
+.btn{font:500 14px Manrope,sans-serif;min-height:44px;padding:0 16px;border-radius:999px;border:1px solid var(--ink);background:transparent;color:var(--ink);cursor:pointer;display:inline-flex;align-items:center}
+.btn:hover{background:var(--ink);color:var(--bg)}
+footer{border-top:1px solid var(--line)}
+footer .wrap{padding:22px max(5vw,16px);font-size:14px;color:var(--soft)}
+.lb{position:fixed;inset:0;z-index:20;background:rgba(12,10,10,.94);display:grid;grid-template-columns:56px minmax(0,1fr) 56px;align-items:center;padding:16px}
+.lb[hidden]{display:none}
+.lb figure{margin:0;height:min(86vh,1000px);display:grid;place-items:center;grid-template-rows:minmax(0,1fr) auto}
+.lb .ph{width:100%;height:100%;aspect-ratio:auto;background:transparent}
+.lb .ph img{object-fit:contain}
+.ph video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;background:#000}
+.lb .ph video{object-fit:contain}
+.play{position:absolute;inset:0;margin:auto;width:64px;height:64px;border-radius:50%;background:rgba(255,255,255,.88);display:grid;place-items:center;box-shadow:0 6px 20px rgba(0,0,0,.25);pointer-events:none}
+.play::after{content:'';margin-left:5px;border-style:solid;border-width:11px 0 11px 18px;border-color:transparent transparent transparent #121010}
+.lb figcaption{color:#eee;font-size:14px;margin-top:10px;text-align:center}
+.lb button{width:48px;height:48px;border-radius:50%;border:1px solid rgba(255,255,255,.35);background:transparent;color:#fff;font-size:22px;cursor:pointer}
+.lb .x{position:absolute;top:16px;right:16px}
+@media(max-width:860px){.measures .wrap,.contact .wrap{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.polas{grid-template-columns:minmax(0,1fr);max-width:400px;margin-inline:auto}nav ul{gap:2px 16px}.lb{grid-template-columns:44px minmax(0,1fr) 44px;padding:8px}.lb button{width:40px;height:40px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.track .ph{transition:none}.track{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<nav aria-label="Principal"><div class="wrap">
+  <a class="mono" href="#inicio">A<span>.</span><span class="g">G</span></a>
+  <ul>
+    <li><a href="#medidas">Medidas</a></li>
+    <li><a href="#portafolio">Portafolio</a></li>
+    <li><a href="#contacto">Contacto</a></li>
+  </ul>
+</div></nav>
+
+<header id="inicio" class="band hero"><div class="wrap">
+  <h1>Andrea<br><i><span class="g">G</span>aribay</i></h1>
+  <div class="polas" id="polas"></div>
+</div></header>
+
+<section id="medidas" class="band measures"><div class="wrap">
+  <h2>Medidas</h2>
+  <table class="mt"><tbody id="mt"></tbody></table>
+</div></section>
+
+<section id="portafolio" class="band"><div class="wrap">
+  <div class="sec-head"><h2>Portafolio</h2></div>
+  <div id="rowsGal"></div>
+</div></section>
+
+<section id="contacto" class="band contact"><div class="wrap">
+  <h2>Contacto</h2>
+  <ul class="rows" id="rows"></ul>
+</div></section>
+
+<footer><div class="wrap">© 2026 Andrea Garibay</div></footer>
+
+<div class="lb" id="lb" hidden role="dialog" aria-modal="true" aria-label="Foto ampliada">
+  <button id="prev" aria-label="Anterior">‹</button>
+  <figure><div class="ph" id="lbph"></div><figcaption id="lbcap"></figcaption></figure>
+  <button id="next" aria-label="Siguiente">›</button>
+  <button class="x" id="close" aria-label="Cerrar">×</button>
+</div>
+
+<script>
+{
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+/* src vacío = espacio de muestra; al poner la foto, src lleva su ruta */
+const polaroids=[
+  {cat:'Polaroid',t:'Polaroid',src:'media/polaroid-1.jpg',w:1800,h:1200},
+  {cat:'Polaroid',t:'Polaroid',src:'media/polaroid-2.jpg',w:1800,h:1200},
+  {cat:'Polaroid',t:'Polaroid',src:'media/polaroid-3.jpg',w:1200,h:1800}
+];
+const photos=[
+  {cat:'Editorial',t:'Editorial',src:'media/editorial-1.jpg',w:1200,h:1800},
+  {cat:'Editorial',t:'Editorial',src:'media/editorial-2.jpg',w:1200,h:1800},
+  {cat:'Editorial',t:'Editorial',src:'media/editorial-3.jpg',w:1200,h:1800},
+  {cat:'Editorial',t:'Editorial',src:'media/editorial-4.jpg',w:1200,h:1800},
+  {cat:'Editorial',t:'Editorial',src:'media/editorial-5.jpg',w:1200,h:1800},
+  {cat:'Editorial',t:'Editorial',src:'media/editorial-6.jpg',w:1200,h:1800},
+  {cat:'Editorial',t:'Editorial',src:'media/editorial-7.jpg',w:1200,h:1800},
+  {cat:'Editorial',t:'Editorial',src:'media/editorial-8.jpg',w:1200,h:1800},
+  {cat:'Editorial',t:'Editorial',src:'media/editorial-9.jpg',w:1200,h:1800},
+  {cat:'Editorial',t:'Editorial',src:'media/editorial-10.jpg',w:1322,h:1800},
+  {cat:'Editorial',t:'Editorial',src:'media/editorial-11.jpg',w:1800,h:1228},
+  {cat:'Editorial',t:'Editorial',src:'media/editorial-12.jpg',w:1200,h:1800},
+  {cat:'Editorial',t:'Editorial',src:'media/editorial-13.jpg',w:1200,h:1800},
+  {cat:'Editorial',t:'Editorial',src:'media/editorial-14.jpg',w:1200,h:1800},
+  {cat:'Editorial',t:'Editorial',src:'media/editorial-15.jpg',w:1800,h:1200},
+  {cat:'Editorial',t:'Editorial',src:'media/editorial-16.jpg',w:1200,h:1800},
+  {cat:'Pasarela',t:'Video de pasarela',video:true,src:'media/pasarela-video-1.mp4',poster:'media/pasarela-video-1.jpg',w:16,h:9},
+  {cat:'Pasarela',t:'Video de pasarela',video:true,src:'media/pasarela-video-2.mp4',poster:'media/pasarela-video-2.jpg',w:9,h:16},
+  {cat:'Pasarela',t:'Pasarela',src:'media/pasarela-1.jpg',w:1200,h:1800},
+  {cat:'Pasarela',t:'Pasarela',src:'media/pasarela-2.jpg',w:1024,h:1536},
+  {cat:'Pasarela',t:'Pasarela',src:'media/pasarela-3.jpg',w:1200,h:1800},
+  {cat:'Pasarela',t:'Pasarela',src:'media/pasarela-4.jpg',w:1200,h:1800},
+  {cat:'Pasarela',t:'Pasarela',src:'media/pasarela-5.jpg',w:1201,h:1800},
+  {cat:'Pasarela',t:'Pasarela',src:'media/pasarela-6.jpg',w:1200,h:1800},
+  {cat:'Pasarela',t:'Pasarela',src:'media/pasarela-7.jpg',w:1197,h:1800},
+  {cat:'Pasarela',t:'Pasarela',src:'media/pasarela-8.jpg',w:1200,h:1800},
+  {cat:'Pasarela',t:'Pasarela',src:'media/pasarela-9.jpg',w:1200,h:1800},
+  {cat:'Comercial',t:'Comercial',src:'media/comercial-2.jpg',w:1200,h:1800},
+  {cat:'Comercial',t:'Comercial',src:'media/comercial-3.jpg',w:1200,h:1800},
+  {cat:'Comercial',t:'Comercial',src:'media/comercial-1.jpg',w:436,h:544}
+];
+const measures=[['Estatura',175],['Busto',83],['Cintura',64],['Cadera',96],['Calzado','7 MX'],['Cabello','Castaño'],['Ojos','Cafés']];
+const contact=[
+  ['Correo','martinez8andy20@gmail.com','mailto:martinez8andy20@gmail.com'],
+  ['Instagram','@andy_swy','https://www.instagram.com/andy_swy/'],
+  ['Teléfono','81 8274 9147','tel:+528182749147']
+];
+
+let n=0;
+const art=(p,i,label)=>{
+  const id='g'+(n++);
+  const v=i%3;
+  const figure=v===0
+    ?`<ellipse cx="200" cy="560" rx="150" ry="22" fill="${p[0]}" opacity=".25"/><path d="M120 560 C120 400 150 330 200 330 C250 330 280 400 280 560Z" fill="${p[0]}"/><circle cx="200" cy="270" r="48" fill="${p[0]}"/>`
+    :v===1
+    ?`<rect x="60" y="80" width="280" height="440" rx="140" fill="${p[1]}"/><circle cx="200" cy="230" r="44" fill="${p[0]}"/><path d="M135 520 C135 370 160 300 200 300 C240 300 265 370 265 520Z" fill="${p[0]}"/>`
+    :`<path d="M0 420 L400 360 L400 600 L0 600Z" fill="${p[0]}" opacity=".3"/><circle cx="290" cy="150" r="70" fill="${p[2]}" opacity=".8"/><circle cx="185" cy="250" r="42" fill="${p[0]}"/><path d="M130 600 C130 420 150 300 185 300 C225 300 245 420 245 600Z" fill="${p[0]}"/>`;
+  return `<svg viewBox="0 0 400 600" preserveAspectRatio="xMidYMid slice" role="img" aria-label="${esc(label)}"><defs><linearGradient id="${id}" x1="0" y1="0" x2=".3" y2="1"><stop offset="0" stop-color="${p[2]}"/><stop offset="1" stop-color="${p[1]}"/></linearGradient></defs><rect width="400" height="600" fill="url(#${id})"/>${figure}</svg>`;
+};
+/* video:true = video (mp4); en la fila se ve en silencio y se abre con sonido y controles */
+const inner=(ph,i,cap,big)=>{
+  let m;
+  if(ph.video&&ph.src)m=big?`<video src="${esc(ph.src)}" poster="${esc(ph.poster||'')}" controls autoplay playsinline></video>`:`<img src="${esc(ph.poster)}" alt="${esc(ph.t)}" loading="lazy">`;
+  else m=ph.src?`<img src="${esc(ph.src)}" alt="${esc(ph.t)} de Andrea Garibay" loading="lazy">`:art(ph.p,i,ph.t);
+  if(ph.video&&!(big&&ph.src))m+='<span class="play" aria-hidden="true"></span>';
+  return m+(cap?`<span class="cap">${esc(ph.t)}</span>`:'');
+};
+
+document.getElementById('polas').innerHTML=polaroids.map((p,i)=>`<figure class="pola"><div class="ph" style="--ar:${p.w}/${p.h}">${inner(p,i,false)}</div></figure>`).join('');
+
+document.getElementById('mt').innerHTML=measures.map(m=>{
+  const v=typeof m[1]==='number'?(m[0]==='Estatura'?`${(m[1]/100).toFixed(2)} m`:`${m[1]} cm`):esc(m[1]);
+  return `<tr><th scope="row">${esc(m[0])}</th><td>${v}</td></tr>`;
+}).join('');
+
+const rows=document.getElementById('rows');
+rows.innerHTML=contact.map((c,i)=>`<li><div><small>${esc(c[0])}</small><strong><a href="${esc(c[2])}">${esc(c[1])}</a></strong></div><button class="btn" data-i="${i}" type="button">Copiar</button></li>`).join('');
+rows.addEventListener('click',async e=>{
+  const b=e.target.closest('button');if(!b)return;
+  try{await navigator.clipboard.writeText(contact[b.dataset.i][1]);b.textContent='Copiado';}
+  catch(err){b.textContent='Selecciónalo y copia';}
+  setTimeout(()=>{b.textContent='Copiar'},1800);
+});
+
+const cats=['Editorial','Pasarela','Comercial'];
+const rg=document.getElementById('rowsGal');
+const count=it=>{const v=it.filter(i=>photos[i].video).length,f=it.length-v;return [f?`${f} foto${f>1?'s':''}`:'',v?`${v} video${v>1?'s':''}`:''].filter(Boolean).join(' · ');};
+rg.innerHTML=cats.map(c=>{
+  const items=photos.map((p,i)=>i).filter(i=>photos[i].cat===c);
+  return `<div class="row"><div class="row-head"><h3>${esc(c)}<span>${count(items)}</span></h3><div class="arrows"><button type="button" data-dir="-1" aria-label="Anteriores de ${esc(c)}">‹</button><button type="button" data-dir="1" aria-label="Siguientes de ${esc(c)}">›</button></div></div><div class="track" tabindex="0" aria-label="Fotos ${esc(c)}">${items.map((i,k)=>`<button type="button" data-c="${esc(c)}" data-k="${k}" aria-label="Ver ${photos[i].video?'video':'foto'} ${k+1} de ${esc(c)}"><div class="ph" style="--ar:${photos[i].w}/${photos[i].h}">${inner(photos[i],i,false)}</div></button>`).join('')}</div></div>`;
+}).join('');
+let visible=[],cat='';
+const slide=(tr,d)=>{const it=tr.querySelector('button');const step=it?it.getBoundingClientRect().width+16:300;tr.scrollBy({left:d*step*Math.max(1,Math.floor(tr.clientWidth/step)),behavior:'smooth'});};
+rg.addEventListener('click',e=>{
+  const ar=e.target.closest('.arrows button');
+  if(ar){slide(ar.closest('.row').querySelector('.track'),+ar.dataset.dir);return;}
+  const b=e.target.closest('.track button');
+  if(b){cat=b.dataset.c;visible=photos.map((p,i)=>i).filter(i=>photos[i].cat===cat);open(+b.dataset.k);}
+});
+rg.addEventListener('keydown',e=>{const tr=e.target.closest('.track');if(!tr)return;if(e.key==='ArrowRight'){e.preventDefault();slide(tr,1);}if(e.key==='ArrowLeft'){e.preventDefault();slide(tr,-1);}});
+
+const lb=document.getElementById('lb'),lbph=document.getElementById('lbph'),lbcap=document.getElementById('lbcap');
+let at=0,lastFocus=null;
+const show=k=>{at=(k+visible.length)%visible.length;const i=visible[at];lbph.className='ph';lbph.innerHTML=inner(photos[i],i,false,true);lbcap.textContent=`${photos[i].cat} · ${at+1} de ${visible.length}`;};
+const open=k=>{lastFocus=document.activeElement;show(k);lb.hidden=false;document.getElementById('close').focus();};
+const close=()=>{lb.hidden=true;lbph.innerHTML='';lastFocus&&lastFocus.focus();};
+document.getElementById('prev').addEventListener('click',()=>show(at-1));
+document.getElementById('next').addEventListener('click',()=>show(at+1));
+document.getElementById('close').addEventListener('click',close);
+lb.addEventListener('click',e=>{if(e.target===lb)close();});
+document.addEventListener('keydown',e=>{if(lb.hidden)return;if(e.key==='Escape')close();if(e.key==='ArrowLeft')show(at-1);if(e.key==='ArrowRight')show(at+1);});
+}
+</script>
+</body>
+</html>
